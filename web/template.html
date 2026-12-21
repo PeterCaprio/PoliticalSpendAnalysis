@@ -64,6 +64,30 @@ th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white
 thead th{border-bottom:1px solid var(--rule)}
 th:first-child,td:first-child{text-align:left}
 footer{padding:20px 0 50px;font-size:14px;color:var(--ink2);border-top:1px solid var(--rule)}
+@media print{
+:root{color-scheme:light}
+@page{size:letter;margin:0.6in 0.55in}
+body{font-size:11.5pt}
+.seg,#tip,details>summary{display:none!important}
+.ponly{display:block!important}
+.figs,.chart,svg,.comp,li,tr{break-inside:avoid}
+.scroll{overflow:visible}
+table{font-size:8.5pt}
+th,td{padding:3px 4px!important}
+thead th{white-space:normal;vertical-align:bottom}
+table{table-layout:fixed}
+@page wide{size:letter landscape;margin:0.5in}
+#tbl{page:wide;break-before:page}
+#tbl table{font-size:8pt}
+#tbl thead th{font-size:7.5pt;line-height:1.2}
+.figs{grid-template-columns:repeat(3,1fr)}
+.figs b,.figs strong{font-size:18pt;white-space:nowrap}
+h2{break-after:avoid}
+footer{display:none}
+section:has(#c4),section:has(#c3){break-inside:avoid}
+h2,h2+p{break-after:avoid}
+}
+.ponly{display:none;font-size:14px;color:var(--ink2);margin:4px 0 10px}
 </style>
 </head>
 <body>
@@ -76,7 +100,7 @@ footer{padding:20px 0 50px;font-size:14px;color:var(--ink2);border-top:1px solid
 
 <section>
   <h2>Outside spending by cycle, and who spent it</h2>
-  <div><div class="seg" role="group" aria-label="Races"><button id="rAll" aria-pressed="true">All federal races</button><button id="rCong" aria-pressed="false">Congress only</button></div><div class="seg" role="group" aria-label="Dollars"><button id="dReal" aria-pressed="true">2024 dollars</button><button id="dNom" aria-pressed="false">Dollars of the day</button></div><div class="seg" role="group" aria-label="527 groups"><button id="iOn" aria-pressed="true">With IRS-reported 527s</button><button id="iOff" aria-pressed="false">FEC data only</button></div></div>
+  <div><p class="ponly">Shown: all federal races, in 2024 dollars, including 527 groups reported to the IRS. Interactive version: github.com/PeterCaprio/PoliticalSpendAnalysis</p><div class="seg" role="group" aria-label="Races"><button id="rAll" aria-pressed="true">All federal races</button><button id="rCong" aria-pressed="false">Congress only</button></div><div class="seg" role="group" aria-label="Dollars"><button id="dReal" aria-pressed="true">2024 dollars</button><button id="dNom" aria-pressed="false">Dollars of the day</button></div><div class="seg" role="group" aria-label="527 groups"><button id="iOn" aria-pressed="true">With IRS-reported 527s</button><button id="iOff" aria-pressed="false">FEC data only</button></div></div>
   <div class="legend" id="leg1"></div>
   <svg class="chart" id="c1" role="img" aria-label="Stacked bars of outside spending per election cycle"></svg>
   <p class="sub">The dashed line marks January 2010. In <i>Citizens United v. FEC</i> the Supreme Court ruled that corporations and unions may spend unlimited amounts on independent political ads. Two months later, <i>SpeechNow.org v. FEC</i> applied the same logic to contribution limits: a group that only spends independently can take unlimited donations. That group is a super PAC. Presidential years (2004, 2008 …) run higher than midterms, so compare like with like. 2026 figures are preliminary.</p>
@@ -121,7 +145,7 @@ footer{padding:20px 0 50px;font-size:14px;color:var(--ink2);border-top:1px solid
   <details><summary>Show the numbers as a table</summary><div class="scroll" id="tbl"></div></details>
 </section>
 </div>
-<footer><div class="wrap">Data: Federal Election Commission bulk downloads (fec.gov/data/browse-data); Bureau of Labor Statistics CPI-U.</div></footer>
+<footer><div class="wrap">Data: Federal Election Commission bulk downloads (fec.gov/data/browse-data); IRS Political Organization Filing and Disclosure (forms.irs.gov); Bureau of Labor Statistics CPI-U. Code: github.com/PeterCaprio/PoliticalSpendAnalysis</div></footer>
 <div id="tip" role="tooltip"></div>
 <script id="data" type="application/json">__DATA__</script>
 <script>

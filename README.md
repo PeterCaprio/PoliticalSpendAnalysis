@@ -32,3 +32,5 @@ Small derived inputs (`raw/cpi.json`, `raw/irs527_by_org.csv`, `raw/electioneeri
 - FEC bulk data: https://www.fec.gov/data/browse-data/?tab=bulk-data
 - IRS Political Organization Filing and Disclosure: https://forms.irs.gov/app/pod/dataDownload/dataDownload
 - BLS CPI-U (CUUR0000SA0)
+
+
