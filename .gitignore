@@ -1,0 +1,5 @@
+raw/*
+!raw/cpi.json
+!raw/irs527_by_org.csv
+!raw/electioneering.csv
+__pycache__/

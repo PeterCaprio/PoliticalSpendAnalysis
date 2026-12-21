@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outside spending before and after Citizens United</title>
+<meta name="claude:search" content="Charts of FEC data on outside spending in US federal elections from 2000 to 2026, before and after the 2010 Citizens United decision. Stacked bars show independent expenditures by super PACs, nonprofits, PACs and parties in inflation-adjusted dollars, plus IRS-reported 527 groups before 2010, with counts of races where outside groups outspent the candidates. Short notes explain the law and the data's limits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#121212,#ececec);--ink2:light-dark(#555555,#a8a8a8);--line:light-dark(#d9d9d9,#333333);--rule:light-dark(#121212,#ececec);
+  --s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--s7:light-dark(#6a4ce2,#9887ef);
+  --serif:Newsreader,Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{font-optical-sizing:auto;margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 var(--serif);overflow-x:clip}
+.scroll{overflow-x:auto}
+a{color:inherit;text-underline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1{font-size:clamp(32px,4.6vw,48px);line-height:1.08;margin:30px 0 12px;font-weight:600;letter-spacing:-.01em;max-width:24ch}
+h2{font-size:clamp(23px,2.6vw,28px);line-height:1.2;margin:0 0 6px;font-weight:700}
+p{max-width:68ch}
+.sub{color:var(--ink2);font-size:16px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 24px;margin:16px 0 6px;border-top:1px solid var(--rule)}
+.fig{padding:10px 0}
+.fig b{display:block;font-size:30px;line-height:1.15;font-weight:700}
+.fig span{font-size:15px;color:var(--ink2)}
+section{padding:32px 0;border-top:1px solid var(--rule)}
+section:first-of-type{border-top:0;padding-top:4px}
+.seg{display:inline-flex;gap:2px 18px;margin:4px 26px 10px 0;flex-wrap:wrap}
+.seg button{font:inherit;font-size:16px;border:0;border-bottom:2px solid transparent;background:none;color:var(--ink2);padding:6px 0;min-height:40px;cursor:pointer;border-radius:0}
+.seg button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--rule);font-weight:700}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--rule);outline-offset:2px}
+svg.chart{width:100%;display:block;overflow:visible}
+svg text{font-family:var(--serif);font-variant-numeric:lining-nums tabular-nums;font-size:13px;fill:var(--ink2)}
+svg .lbl{fill:var(--ink);font-weight:700}
+svg .grid{stroke:var(--line)}
+svg .cu{stroke:var(--rule);stroke-dasharray:3 3}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin:2px 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;display:inline-block}
+#tip{position:fixed;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--rule);padding:10px 12px;font-size:14px;line-height:1.4;width:290px;z-index:9;opacity:0;box-shadow:0 2px 8px #0002}
+#tip b{font-weight:700}
+#tip h4{margin:0 0 4px;font-size:17px}
+#tip h5{margin:8px 0 2px;font-size:13px;font-weight:700;color:var(--ink2)}
+#tip ul{margin:0;padding:0;list-style:none}
+#tip li{display:grid;grid-template-columns:11px minmax(0,1fr) auto;column-gap:10px;gap:6px;align-items:baseline;padding:1px 0}
+#tip li i{width:9px;height:9px;display:inline-block}
+#tip li.plain{grid-template-columns:minmax(0,1fr) auto;padding-left:10px;text-indent:-10px}
+#tip li>span:last-child{white-space:nowrap;text-indent:0;text-align:right;font-variant-numeric:tabular-nums}
+#tip li.tot{border-top:1px solid var(--line);margin-top:3px;padding-top:3px;font-weight:700}
+#tip .z{color:var(--ink2)}
+.comp{display:grid;gap:12px;margin-top:10px}
+.crow{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.cbar{display:flex;gap:1px;height:28px}
+.cbar i{display:block;height:100%;position:relative}
+.cbar i span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#121212;font-style:normal;overflow:hidden;white-space:nowrap}
+.notes{padding-left:1.1em}
+.notes li{margin:8px 0;max-width:72ch}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:700;min-height:40px;padding:8px 0}
+table{border-collapse:collapse;font-size:15px;width:100%}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+thead th{border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}
+footer{padding:20px 0 50px;font-size:14px;color:var(--ink2);border-top:1px solid var(--rule)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section>
+  <h1 id="h1">Outside spending in federal elections</h1>
+  <p class="sub" id="lede">Federal Election Commission and IRS filings, 2000 to 2026. “Outside spending” is money spent to elect or defeat candidates by groups other than the candidates' own campaigns. All dollars are adjusted to 2024 prices.</p>
+  <div class="figs" id="figs"></div>
+</section>
+
+<section>
+  <h2>Outside spending by cycle, and who spent it</h2>
+  <div><div class="seg" role="group" aria-label="Races"><button id="rAll" aria-pressed="true">All federal races</button><button id="rCong" aria-pressed="false">Congress only</button></div><div class="seg" role="group" aria-label="Dollars"><button id="dReal" aria-pressed="true">2024 dollars</button><button id="dNom" aria-pressed="false">Dollars of the day</button></div><div class="seg" role="group" aria-label="527 groups"><button id="iOn" aria-pressed="true">With IRS-reported 527s</button><button id="iOff" aria-pressed="false">FEC data only</button></div></div>
+  <div class="legend" id="leg1"></div>
+  <svg class="chart" id="c1" role="img" aria-label="Stacked bars of outside spending per election cycle"></svg>
+  <p class="sub">The dashed line marks January 2010. In <i>Citizens United v. FEC</i> the Supreme Court ruled that corporations and unions may spend unlimited amounts on independent political ads. Two months later, <i>SpeechNow.org v. FEC</i> applied the same logic to contribution limits: a group that only spends independently can take unlimited donations. That group is a super PAC. Presidential years (2004, 2008 …) run higher than midterms, so compare like with like. 2026 figures are preliminary.</p>
+  <p class="sub">The purple layer is money that never reached the FEC. Before 2010, groups organized under section 527 of the tax code (America Coming Together, the Media Fund, Swift Boat Veterans for Truth and others) ran federal-election ads and voter drives and reported only to the IRS. It is counted only in the all-races view, because most of it was aimed at the presidential race.</p>
+</section>
+
+<section>
+  <div>
+    <h2>Races where outside groups outspent the candidates</h2>
+    <p class="sub">House and Senate races with more than $100K in total spending, where independent spending exceeded what all of that race's candidates spent combined.</p>
+    <svg class="chart" id="c3" role="img" aria-label="Bars counting races where outside spending exceeded candidate spending"></svg>
+  </div>
+</section>
+
+<section>
+  <h2>Who is spending the money?</h2>
+  <p class="sub">Share of all outside spending in each period, in 2024 dollars. 2010 is left out as the transition year, and 2026 because it is incomplete.</p>
+  <div class="comp" id="c4"></div>
+</section>
+
+<section>
+  <h2>What the categories mean</h2>
+  <ul class="notes">
+    <li><b>Super PACs</b>: committees that may raise unlimited sums from people, corporations and unions but may not coordinate with candidates. They must disclose donors. Includes hybrid PACs; ActBlue and WinRed are excluded because they process donations for candidates.</li>
+    <li><b>Nonprofits &amp; other groups</b>: mostly 501(&#8288;c)(4) “social welfare” groups and 501(&#8288;c)(6) trade groups filing FEC Form 5. They report what they spend but not, in general, who funds them. This is what people usually mean by dark money.</li>
+    <li><b>Traditional PACs</b>: corporate, union, trade and ideological PACs that raise from members under contribution limits ($5,000 per person per year).</li>
+    <li><b>Party independent spending</b>: party committees (DCCC, NRSC and so on) spending without coordinating with the candidate.</li>
+    <li><b>Party coordinated spending</b>: party money spent <i>with</i> a candidate, which has historically been capped. In 2026 the parties reported no independent spending at all, and coordinated spending rose about fivefold, from roughly $90M in 2024 to $411M. That matches the Supreme Court case <i>NRSC v. FEC</i>, which challenged those caps. Check how the case was decided before relying on this explanation.</li>
+    <li><b>Issue ads (electioneering communications)</b>: broadcast ads that name a candidate within 30 days of a primary or 60 days of a general election but don't say “vote for/against”. Before 2010 this was the main way corporate and union money reached elections. After <i>Citizens United</i>, groups could just run explicit ads, and this category nearly vanished.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Limits of this data</h2>
+  <ul class="notes">
+    <li><b>How the 527 layer was built.</b> It comes from the IRS Political Organization Filing and Disclosure database (Form 8872 itemized expenditures, forms.irs.gov). Amended reports replace originals, and payments from one 527 to another are dropped so money is counted once. Most 527s are state groups (governors' and legislative associations), so only groups documented as targeting federal races are counted: 31 hand-classified names, listed in the source script. National funds that spent on both federal and state races, mostly union funds, are left out of the chart but shown in the table as an upper bound: about $120–150M a cycle before 2010, and similar amounts after. Even with the 527 layer the pre-2010 figures are a floor. Disclosure began in mid-2000, so 2000 and 2002 are thin, and 527s weren't required to say which races they targeted.</li>
+    <li><b>Ads that never name a candidate</b> don't have to be reported, whatever the year.</li>
+    <li><b>Super PAC money can be counted at two layers.</b> When one super PAC funds another (common since 2022), only spending is counted here, not receipts, so nothing is double-counted. But the original donor is often two hops away.</li>
+    <li><b>2026 is preliminary.</b> Reports filed through late November 2026, and amendments are still arriving.</li>
+    <li><b>Source files</b>: FEC bulk data. Independent expenditures and coordinated party spending are from <i>itpas2</i> (transaction types 24E, 24A, 24C, with memo entries removed), committee types from <i>cm</i>, candidate spending from <i>weball</i>, and issue ads from the FEC's electioneering-communications statements. Two misfiled 2016 issue-ad statements ($100M from a private individual and $45M from an unrelated services company) are excluded. Inflation adjustment uses the BLS CPI-U annual average, with 2025 standing in for 2026. These totals match published benchmarks within a few percent: about $1.3B in 2012, $3.3B in 2020 and $4.5B in 2024.</li>
+  </ul>
+  <details><summary>Show the numbers as a table</summary><div class="scroll" id="tbl"></div></details>
+</section>
+</div>
+<footer><div class="wrap">Data: Federal Election Commission bulk downloads (fec.gov/data/browse-data); Bureau of Labor Statistics CPI-U.</div></footer>
+<div id="tip" role="tooltip"></div>
+<script id="data" type="application/json">{"cycles":[{"cycle":2000,"mid":false,"cpi_factor":1.8217,"ie":{"Party coordinated":50830389,"Party committees":3671544,"Traditional PACs":21524493,"Super PACs":236208,"Nonprofits & other groups":11606145},"ie_cong":{"Party coordinated":23996585,"Party committees":3604276,"Traditional PACs":15200540,"Super PACs":50675,"Nonprofits & other groups":3467394},"ie_pres":{"Party coordinated":26833804,"Party committees":67268,"Traditional PACs":6323953,"Super PACs":185533,"Nonprofits & other groups":8138751},"cand_spend":1102791865,"outspent":0,"races":489,"superpac_n":45,"superpac_receipts":742862,"top":[{"name":"NRA POLITICAL VICTORY FUND","who":"Traditional PACs","amt":6464283},{"name":"NARAL","who":"Nonprofits & other groups","amt":6350723},{"name":"NATIONAL RIGHT TO LIFE POLITICAL ACTION COMMITTEE","who":"Traditional PACs","amt":3491511},{"name":"NEA FUND FOR CHILDREN AND PUBLIC EDUCATION; THE (FKA NEAPAC)","who":"Traditional PACs","amt":2282711},{"name":"LEAGUE OF CONSERVATION VOTERS INC POLITICAL ACTION COMMITTEE (LCV EARTH FUND)","who":"Traditional PACs","amt":2127076}],"irs527":0,"irs527_mixed":0,"irs527_top":[],"ec":0},{"cycle":2002,"mid":true,"cpi_factor":1.7437,"ie":{"Party coordinated":21445477,"Party committees":3402174,"Traditional PACs":14216466,"Super PACs":17349,"Nonprofits & other groups":2248633},"ie_cong":{"Party coordinated":20900123,"Party committees":3402174,"Traditional PACs":14158859,"Super PACs":17177,"Nonprofits & other groups":2248001},"ie_pres":{"Party coordinated":545354,"Party committees":0,"Traditional PACs":57607,"Super PACs":172,"Nonprofits & other groups":632},"cand_spend":1050079914,"outspent":0,"races":492,"superpac_n":15,"superpac_receipts":101877,"top":[{"name":"AMERICAN MEDICAL ASSOCIATION POLITICAL ACTION COMMITTEE","who":"Traditional PACs","amt":1957100},{"name":"SERVICE EMPLOYEES INTERNATIONAL UNION POLITICAL ACTION COMMITTEE","who":"Traditional PACs","amt":1811242},{"name":"NATIONAL RIGHT TO LIFE POLITICAL ACTION COMMITTEE","who":"Traditional PACs","amt":1746323},{"name":"NEA FUND FOR CHILDREN AND PUBLIC EDUCATION","who":"Traditional PACs","amt":1558357},{"name":"LEAGUE OF CONSERVATION VOTERS ACTION FUND","who":"Traditional PACs","amt":1449951}],"irs527":2542951,"irs527_mixed":0,"irs527_top":[{"name":"The Sierra Club Voter Education Fund","amt":2542951}],"ec":0},{"cycle":2004,"mid":false,"cpi_factor":1.6606,"ie":{"Party coordinated":57609731,"Party committees":265546198,"Traditional PACs":59240928,"Super PACs":274301,"Nonprofits & other groups":3284676},"ie_cong":{"Party coordinated":25250041,"Party committees":124493365,"Traditional PACs":13837298,"Super PACs":33512,"Nonprofits & other groups":1047657},"ie_pres":{"Party coordinated":32311856,"Party committees":141052833,"Traditional PACs":45403630,"Super PACs":240789,"Nonprofits & other groups":2237019},"cand_spend":1274641204,"outspent":3,"races":490,"superpac_n":49,"superpac_receipts":1150688,"top":[{"name":"DNC SERVICES CORPORATION/DEMOCRATIC NATIONAL COMMITTEE","who":"Party committees","amt":120333426},{"name":"NATIONAL REPUBLICAN CONGRESSIONAL COMMITTEE","who":"Party committees","amt":47253640},{"name":"DEMOCRATIC CONGRESSIONAL CAMPAIGN COMMITTEE","who":"Party committees","amt":36928684},{"name":"NATIONAL REPUBLICAN SENATORIAL COMMITTEE","who":"Party committees","amt":20599690},{"name":"DEMOCRATIC SENATORIAL CAMPAIGN COMMITTEE","who":"Party committees","amt":18730585}],"irs527":279968360,"irs527_mixed":120326247,"irs527_top":[{"name":"America Coming Together - Nonfederal Account","amt":77760480},{"name":"Media Fund","amt":57494580},{"name":"Progress For America Voter Fund","amt":35631378},{"name":"Swift Boat Veterans and POWs for Truth","amt":22553490},{"name":"MoveOn.org Voter Fund","amt":20656845},{"name":"New Democrat Network - Non-Federal","amt":12521538}],"ec":92086226},{"cycle":2006,"mid":true,"cpi_factor":1.556,"ie":{"Party coordinated":31630869,"Party committees":216678400,"Traditional PACs":36517866,"Super PACs":17921,"Nonprofits & other groups":1436922},"ie_cong":{"Party coordinated":31105960,"Party committees":216692644,"Traditional PACs":36183449,"Super PACs":13690,"Nonprofits & other groups":1436922},"ie_pres":{"Party coordinated":524909,"Party committees":-14244,"Traditional PACs":334417,"Super PACs":4231,"Nonprofits & other groups":0},"cand_spend":1530360556,"outspent":5,"races":489,"superpac_n":24,"superpac_receipts":411848,"top":[{"name":"NATIONAL REPUBLICAN CONGRESSIONAL COMMITTEE","who":"Party committees","amt":81609796},{"name":"DEMOCRATIC CONGRESSIONAL CAMPAIGN COMMITTEE","who":"Party committees","amt":64176839},{"name":"DEMOCRATIC SENATORIAL CAMPAIGN COMMITTEE","who":"Party committees","amt":37127830},{"name":"NATIONAL REPUBLICAN SENATORIAL COMMITTEE","who":"Party committees","amt":18040875},{"name":"REPUBLICAN NATIONAL COMMITTEE","who":"Party committees","amt":14022639}],"irs527":54249799,"irs527_mixed":113235720,"irs527_top":[{"name":"Progress For America Voter Fund","amt":13000574},{"name":"CITIZENS CLUB FOR GROWTH","amt":7434184},{"name":"America Coming Together - Nonfederal Account","amt":6995738},{"name":"Economic Freedom Fund","amt":4835805},{"name":"September Fund","amt":4650861},{"name":"Grassroots Democrats","amt":2584706}],"ec":14815301},{"cycle":2008,"mid":false,"cpi_factor":1.457,"ie":{"Party coordinated":50101997,"Party committees":278992478,"Traditional PACs":123320146,"Super PACs":424099,"Nonprofits & other groups":20199437},"ie_cong":{"Party coordinated":23863488,"Party committees":224055262,"Traditional PACs":35425519,"Super PACs":46610,"Nonprofits & other groups":5879844},"ie_pres":{"Party coordinated":26238509,"Party committees":54937216,"Traditional PACs":87894627,"Super PACs":377489,"Nonprofits & other groups":14319593},"cand_spend":1526038360,"outspent":3,"races":491,"superpac_n":60,"superpac_receipts":1516785,"top":[{"name":"DEMOCRATIC CONGRESSIONAL CAMPAIGN COMMITTEE","who":"Party committees","amt":81640152},{"name":"DEMOCRATIC SENATORIAL CAMPAIGN COMMITTEE","who":"Party committees","amt":72162949},{"name":"REPUBLICAN NATIONAL COMMITTEE","who":"Party committees","amt":53459302},{"name":"NATIONAL REPUBLICAN SENATORIAL COMMITTEE","who":"Party committees","amt":38026018},{"name":"SERVICE EMPLOYEES INTERNATIONAL UNION COMMITTEE ON POLITICAL EDUCATION (SEIU COPE)","who":"Traditional PACs","amt":35191539}],"irs527":53215514,"irs527_mixed":149559349,"irs527_top":[{"name":"The Fund for America","amt":12071159},{"name":"Patriot Majority","amt":7508121},{"name":"RightChange.com, Inc.","amt":5578187},{"name":"Club for Growth.net","amt":4850232},{"name":"Majority Action","amt":3702351},{"name":"Progress For America Voter Fund","amt":3662867}],"ec":100228626},{"cycle":2010,"mid":true,"cpi_factor":1.4386,"ie":{"Party coordinated":52231514,"Party committees":189689577,"Traditional PACs":58559990,"Super PACs":62616167,"Nonprofits & other groups":75290285},"ie_cong":{"Party coordinated":51685859,"Party committees":189689214,"Traditional PACs":55633742,"Super PACs":62616167,"Nonprofits & other groups":75275457},"ie_pres":{"Party coordinated":545655,"Party committees":363,"Traditional PACs":2926248,"Super PACs":0,"Nonprofits & other groups":14828},"cand_spend":2030496221,"outspent":6,"races":491,"superpac_n":91,"superpac_receipts":92960456,"top":[{"name":"DEMOCRATIC CONGRESSIONAL CAMPAIGN COMMITTEE","who":"Party committees","amt":65683337},{"name":"NATIONAL REPUBLICAN CONGRESSIONAL COMMITTEE","who":"Party committees","amt":46240365},{"name":"DEMOCRATIC SENATORIAL CAMPAIGN COMMITTEE","who":"Party committees","amt":41423346},{"name":"NATIONAL REPUBLICAN SENATORIAL COMMITTEE","who":"Party committees","amt":34300734},{"name":"AMERICAN CROSSROADS","who":"Super PACs","amt":21652707}],"irs527":12237930,"irs527_mixed":152554055,"irs527_top":[{"name":"RightChange.com, Inc.","amt":4223600},{"name":"Patriot Majority","amt":3347505},{"name":"Campaign Money Watch","amt":2019800},{"name":"LCV Political Engagement Fund","amt":946093},{"name":"Majority Action","amt":704382},{"name":"Patriot Majority West","amt":242997}],"ec":40811756},{"cycle":2012,"mid":false,"cpi_factor":1.3663,"ie":{"Party coordinated":72552948,"Party committees":232965197,"Traditional PACs":79569115,"Super PACs":620210299,"Nonprofits & other groups":300191871},"ie_cong":{"Party coordinated":30209244,"Party committees":188686257,"Traditional PACs":52729119,"Super PACs":238723394,"Nonprofits & other groups":163435222},"ie_pres":{"Party coordinated":42343704,"Party committees":44278940,"Traditional PACs":26839996,"Super PACs":381486905,"Nonprofits & other groups":136756649},"cand_spend":2034147488,"outspent":28,"races":495,"superpac_n":528,"superpac_receipts":855322690,"top":[{"name":"RESTORE OUR FUTURE, INC.","who":"Super PACs","amt":142097336},{"name":"AMERICAN CROSSROADS","who":"Super PACs","amt":104746670},{"name":"CROSSROADS GRASSROOTS POLICY STRATEGIES","who":"Nonprofits & other groups","amt":70968744},{"name":"PRIORITIES USA ACTION","who":"Super PACs","amt":65166859},{"name":"NATIONAL REPUBLICAN CONGRESSIONAL COMMITTEE","who":"Party committees","amt":64653078}],"irs527":7534492,"irs527_mixed":132249305,"irs527_top":[{"name":"RightChange.com, Inc.","amt":5206186},{"name":"Patriot Majority","amt":1505356},{"name":"LCV Political Engagement Fund","amt":268350},{"name":"September Fund","amt":204180},{"name":"Win Back Respect","amt":100241},{"name":"Grassroots Democrats","amt":80426}],"ec":12913054},{"cycle":2014,"mid":true,"cpi_factor":1.3251,"ie":{"Party coordinated":25013695,"Party committees":223475386,"Traditional PACs":48444293,"Super PACs":340685473,"Nonprofits & other groups":113805801},"ie_cong":{"Party coordinated":23987033,"Party committees":223469090,"Traditional PACs":48340498,"Super PACs":339647032,"Nonprofits & other groups":113805801},"ie_pres":{"Party coordinated":1026662,"Party committees":6296,"Traditional PACs":103795,"Super PACs":1038441,"Nonprofits & other groups":0},"cand_spend":1801488401,"outspent":24,"races":490,"superpac_n":653,"superpac_receipts":737244075,"top":[{"name":"DEMOCRATIC CONGRESSIONAL CAMPAIGN COMMITTEE","who":"Party committees","amt":68816937},{"name":"NRCC","who":"Party committees","amt":65284382},{"name":"DEMOCRATIC SENATORIAL CAMPAIGN COMMITTEE","who":"Party committees","amt":54597174},{"name":"SENATE MAJORITY PAC","who":"Super PACs","amt":46603802},{"name":"NATIONAL REPUBLICAN SENATORIAL COMMITTEE","who":"Party committees","amt":34083315}],"irs527":5096318,"irs527_mixed":158027009,"irs527_top":[{"name":"The Sierra Club Voter Education Fund","amt":2652381},{"name":"Patriot Majority","amt":1318310},{"name":"RightChange.com, Inc.","amt":543015},{"name":"LCV Political Engagement Fund","amt":412450},{"name":"Grassroots Democrats","amt":87987},{"name":"CITIZENS CLUB FOR GROWTH","amt":49716}],"ec":7253285},{"cycle":2016,"mid":false,"cpi_factor":1.307,"ie":{"Party coordinated":79824648,"Party committees":254540338,"Traditional PACs":76239858,"Super PACs":1106539562,"Nonprofits & other groups":121445902},"ie_cong":{"Party coordinated":36432218,"Party committees":246460500,"Traditional PACs":53459900,"Super PACs":501082322,"Nonprofits & other groups":81182170},"ie_pres":{"Party coordinated":43392430,"Party committees":8079838,"Traditional PACs":22779958,"Super PACs":605457240,"Nonprofits & other groups":40263732},"cand_spend":1767918102,"outspent":26,"races":491,"superpac_n":947,"superpac_receipts":1939946690,"top":[{"name":"PRIORITIES USA ACTION","who":"Super PACs","amt":133407972},{"name":"RIGHT TO RISE USA","who":"Super PACs","amt":86817138},{"name":"SENATE LEADERSHIP FUND","who":"Super PACs","amt":85994270},{"name":"DCCC","who":"Party committees","amt":80378315},{"name":"SENATE MAJORITY PAC","who":"Super PACs","amt":75413426}],"irs527":27162015,"irs527_mixed":152332680,"irs527_top":[{"name":"New Day For America","amt":15816459},{"name":"Our American Revival","amt":7623035},{"name":"LCV Political Engagement Fund","amt":2382016},{"name":"Patriot Majority","amt":1053086},{"name":"The Sierra Club Voter Education Fund","amt":191359},{"name":"Grassroots Democrats","amt":90412}],"ec":7949240},{"cycle":2018,"mid":true,"cpi_factor":1.2492,"ie":{"Party coordinated":38217919,"Party committees":232760986,"Traditional PACs":58576711,"Super PACs":894405888,"Nonprofits & other groups":113500454},"ie_cong":{"Party coordinated":37315466,"Party committees":232760697,"Traditional PACs":57784314,"Super PACs":883814878,"Nonprofits & other groups":113492049},"ie_pres":{"Party coordinated":902453,"Party committees":289,"Traditional PACs":792397,"Super PACs":10591010,"Nonprofits & other groups":8405},"cand_spend":3049424258,"outspent":24,"races":492,"superpac_n":1120,"superpac_receipts":1783844506,"top":[{"name":"CONGRESSIONAL LEADERSHIP FUND","who":"Super PACs","amt":138305427},{"name":"SMP","who":"Super PACs","amt":111587750},{"name":"SENATE LEADERSHIP FUND","who":"Super PACs","amt":95054781},{"name":"DCCC","who":"Party committees","amt":84632177},{"name":"NRCC","who":"Party committees","amt":74348716}],"irs527":10449690,"irs527_mixed":177653567,"irs527_top":[{"name":"LCV Political Engagement Fund","amt":7020326},{"name":"Patriot Majority","amt":1838477},{"name":"New Day For America","amt":807694},{"name":"The Sierra Club Voter Education Fund","amt":696332},{"name":"Our American Revival","amt":60559},{"name":"Grassroots Democrats","amt":19180}],"ec":16483115},{"cycle":2020,"mid":false,"cpi_factor":1.212,"ie":{"Party coordinated":85298448,"Party committees":392633471,"Traditional PACs":87792212,"Super PACs":2672918696,"Nonprofits & other groups":98948211},"ie_cong":{"Party coordinated":42761250,"Party committees":390720435,"Traditional PACs":66055086,"Super PACs":1668801725,"Nonprofits & other groups":38933422},"ie_pres":{"Party coordinated":42537198,"Party committees":1913036,"Traditional PACs":21737126,"Super PACs":1004116971,"Nonprofits & other groups":60014789},"cand_spend":4182573882,"outspent":33,"races":489,"superpac_n":1510,"superpac_receipts":4660227757,"top":[{"name":"SENATE LEADERSHIP FUND","who":"Super PACs","amt":293723248},{"name":"SMP","who":"Super PACs","amt":229911762},{"name":"CONGRESSIONAL LEADERSHIP FUND","who":"Super PACs","amt":142783829},{"name":"FF PAC","who":"Super PACs","amt":141585894},{"name":"HOUSE MAJORITY PAC","who":"Super PACs","amt":138867515}],"irs527":1432741,"irs527_mixed":223718512,"irs527_top":[{"name":"New Day For America","amt":481679},{"name":"LCV Political Engagement Fund","amt":368777},{"name":"Patriot Majority","amt":304470},{"name":"The Sierra Club Voter Education Fund","amt":161005},{"name":"Grassroots Democrats","amt":112621},{"name":"Our American Revival","amt":4189}],"ec":37807594},{"cycle":2022,"mid":true,"cpi_factor":1.0719,"ie":{"Party coordinated":42187812,"Party committees":254277225,"Traditional PACs":51580994,"Super PACs":1901359097,"Nonprofits & other groups":30380861},"ie_cong":{"Party coordinated":41474182,"Party committees":254277225,"Traditional PACs":50911354,"Super PACs":1896503927,"Nonprofits & other groups":30380861},"ie_pres":{"Party coordinated":713630,"Party committees":0,"Traditional PACs":669640,"Super PACs":4855170,"Nonprofits & other groups":0},"cand_spend":4093551013,"outspent":48,"races":493,"superpac_n":1706,"superpac_receipts":4046608975,"top":[{"name":"SENATE LEADERSHIP FUND","who":"Super PACs","amt":246008258},{"name":"CONGRESSIONAL LEADERSHIP FUND","who":"Super PACs","amt":227322694},{"name":"SMP","who":"Super PACs","amt":159574287},{"name":"HOUSE MAJORITY PAC","who":"Super PACs","amt":145158839},{"name":"DCCC","who":"Party committees","amt":96432269}],"irs527":1677704,"irs527_mixed":201000569,"irs527_top":[{"name":"Patriot Majority","amt":1027300},{"name":"New Day For America","amt":589390},{"name":"Our American Revival","amt":58265},{"name":"LCV Political Engagement Fund","amt":2479},{"name":"The Sierra Club Voter Education Fund","amt":270}],"ec":4433351},{"cycle":2024,"mid":false,"cpi_factor":1.0,"ie":{"Party coordinated":89072187,"Party committees":177777450,"Traditional PACs":66247552,"Super PACs":4092824950,"Nonprofits & other groups":85485515},"ie_cong":{"Party coordinated":42412720,"Party committees":176315718,"Traditional PACs":51772161,"Super PACs":2119341048,"Nonprofits & other groups":20502885},"ie_pres":{"Party coordinated":46659467,"Party committees":1461732,"Traditional PACs":14475391,"Super PACs":1973483902,"Nonprofits & other groups":64982630},"cand_spend":4025059885,"outspent":44,"races":493,"superpac_n":1962,"superpac_receipts":7691932234,"top":[{"name":"FF PAC","who":"Super PACs","amt":503317833},{"name":"MAKE AMERICA GREAT AGAIN INC.","who":"Super PACs","amt":376948611},{"name":"WINSENATE","who":"Super PACs","amt":311285447},{"name":"CONGRESSIONAL LEADERSHIP FUND","who":"Super PACs","amt":216784661},{"name":"SENATE LEADERSHIP FUND","who":"Super PACs","amt":211092912}],"irs527":17618,"irs527_mixed":189886937,"irs527_top":[{"name":"The Sierra Club Voter Education Fund","amt":13444},{"name":"Patriot Majority","amt":2670},{"name":"LCV Political Engagement Fund","amt":1504}],"ec":11334553},{"cycle":2026,"mid":true,"cpi_factor":0.9744,"ie":{"Party coordinated":411256490,"Party committees":417236,"Traditional PACs":20315854,"Super PACs":1904547140,"Nonprofits & other groups":12521894},"ie_cong":{"Party coordinated":390085421,"Party committees":355790,"Traditional PACs":20287709,"Super PACs":1899225031,"Nonprofits & other groups":12518790},"ie_pres":{"Party coordinated":21171069,"Party committees":61446,"Traditional PACs":28145,"Super PACs":5322109,"Nonprofits & other groups":3104},"cand_spend":4398741928,"outspent":26,"races":496,"superpac_n":2247,"superpac_receipts":8619038251,"top":[{"name":"NO GOING BACK PAC INC.","who":"Super PACs","amt":187807190},{"name":"SLF PAC","who":"Super PACs","amt":173259483},{"name":"TEXAS PAC","who":"Super PACs","amt":131529643},{"name":"WINSENATE","who":"Super PACs","amt":104355251},{"name":"CLF","who":"Super PACs","amt":67898661}],"irs527":175503,"irs527_mixed":181963430,"irs527_top":[{"name":"The Sierra Club Voter Education Fund","amt":149137},{"name":"LCV Political Engagement Fund","amt":26366}],"ec":4528943}],"cpi":{"2000":172.2,"2001":177.1,"2002":179.9,"2003":184.0,"2004":188.9,"2005":195.3,"2006":201.6,"2007":207.342,"2008":215.303,"2009":214.537,"2010":218.056,"2011":224.939,"2012":229.594,"2013":232.957,"2014":236.736,"2015":237.017,"2016":240.007,"2017":245.12,"2018":251.107,"2019":255.657,"2020":258.811,"2021":270.97,"2022":292.655,"2023":304.702,"2024":313.689,"2025":321.943}}</script>
+<script>
+{
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const C = DATA.cycles;
+const CPI = DATA.cpi;
+const SER = [
+  ['Super PACs', '--s1'], ['Nonprofits & other groups', '--s2'], ['Traditional PACs', '--s3'],
+  ['Party committees', '--s4', 'Party independent spending'], ['Party coordinated', '--s5', 'Party coordinated spending'], ['ec', '--s6', 'Issue ads (electioneering)'], ['irs527', '--s7', '527 groups (reported to IRS)']];
+const S = {cong: false, real: true, irs: true};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const fmt = v => v >= 1e9 ? '$' + (v / 1e9).toFixed(2) + 'B' : v >= 1e6 ? '$' + Math.round(v / 1e6) + 'M' : v >= 1e3 ? '$' + Math.round(v / 1e3) + 'K' : '$' + Math.round(v);
+const adj = (v, c, real = S.real) => real ? v * c.cpi_factor : v;
+const SMALL = new Set(['of', 'for', 'and', 'the', 'to', 'in', 'on', 'a']);
+const SHORT = [[/^DNC Services Corp.*/i,'DNC'],[/^Republican National Committee$/i,'RNC'],[/^National Republican Congressional Committee$/i,'NRCC'],[/^Democratic Congressional Campaign Committee$/i,'DCCC'],[/^National Republican Senatorial Committee$/i,'NRSC'],[/^Democratic Senatorial Campaign Committee$/i,'DSCC'],[/\s*[-–]\s*Non-?federal Account.*$/i,''],[/\s*\(527\)$/,'']];
+const short = n => SHORT.reduce((s, [re, r]) => s.replace(re, r), n);
+const tc0 = n => String(n).toLowerCase().replace(/\b([a-z])([a-z']*)/g, (m, a, b, i) => (i && SMALL.has(m) ? m : a.toUpperCase() + b)).replace(/\b(Pac|Dnc|Rnc|Nrcc|Dccc|Nrsc|Dscc|Seiu|Afl|Cio|Nra|Usa|Ff|Smp|Clf|Hmp|Slf|Inc)\b/g, m => m === 'Inc' ? 'Inc' : m.toUpperCase());
+const tc = n => short(tc0(n));
+const name = s => s[2] || s[0];
+const val = (c, k, cong = S.cong) => k === 'irs527' ? (cong || !S.irs ? 0 : c.irs527) : k === 'ec' ? c.ec : (cong ? c.ie_cong : c.ie)[k];
+const total = (c, cong, real) => SER.reduce((a, s) => a + adj(val(c, s[0], cong), c, real), 0);
+
+function tipShow(e, html) { const t = $('tip'); t.innerHTML = html; t.style.opacity = 1;
+  const w = t.offsetWidth, h = t.offsetHeight;
+  t.style.left = Math.min(innerWidth - w - 8, e.clientX + 14) + 'px';
+  t.style.top = (e.clientY + h + 20 > innerHeight ? e.clientY - h - 10 : e.clientY + 14) + 'px'; }
+function tipHide() { $('tip').style.opacity = 0; }
+
+// generic vertical bar chart; stacks: array of [key, colorVar]; get(c,key) -> value
+function bars(svg, rows, stacks, get, opts) {
+  const W = svg.clientWidth || 600, H = opts.h || 320, m = {t: 30, r: 8, b: 28, l: 52};
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.innerHTML = '';
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const tot = rows.map(c => stacks.reduce((a, s) => a + get(c, s[0]), 0));
+  const max = Math.max(...tot) * 1.08 || 1;
+  const step = niceStep(max / 4);
+  const y = v => m.t + ih - ih * v / max;
+  const bw = iw / rows.length, gap = Math.max(3, bw * .22);
+  let g = '';
+  for (let v = 0; v <= max; v += step) g += `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${opts.fmtAxis(v)}</text>`;
+  const cuIdx = rows.findIndex(c => c.cycle >= 2010);
+  if (cuIdx > 0) { const x = m.l + bw * cuIdx; g += `<line class="cu" x1="${x}" x2="${x}" y1="${m.t - 28}" y2="${m.t + ih}"/><text x="${x + 5}" y="${m.t - 18}" class="lbl" style="font-size:11px">Citizens United</text>`; }
+  rows.forEach((c, i) => {
+    let acc = 0; const x = m.l + bw * i + gap / 2, w = bw - gap;
+    stacks.forEach(([k, col], j) => { const v = get(c, k); if (v <= 0) return;
+      const y0 = y(acc), y1 = y(acc + v); acc += v;
+      const top = j === stacks.length - 1 || stacks.slice(j + 1).every(s => get(c, s[0]) <= 0);
+      const h = Math.max(0, y0 - y1 - (top ? 0 : 2));
+      g += `<rect x="${x}" y="${y1 + (top ? 0 : 1)}" width="${w}" height="${Math.max(0, y0 - y1 - (top ? 0 : 1))}" fill="var(${col})"/>`; });
+    g += `<rect class="hit" data-i="${i}" x="${m.l + bw * i}" y="${m.t}" width="${bw}" height="${ih}" fill="transparent"/>`;
+    const lbl = (W < 520 && i % 2) ? '' : (opts.xlabel ? opts.xlabel(c) : String(c.cycle));
+    g += `<text x="${m.l + bw * i + bw / 2}" y="${H - 8}" text-anchor="middle"${c.cycle === 2026 ? ' font-style="italic"' : ''}>${lbl}</text>`;
+    if (opts.valueLabel && W >= 420) g += `<text x="${m.l + bw * i + bw / 2}" y="${y(tot[i]) - 5}" text-anchor="middle" class="lbl" style="font-size:11px">${opts.valueLabel(tot[i], c)}</text>`;
+  });
+  svg.innerHTML = g;
+  svg.onmousemove = e => { const h = e.target.closest('.hit'); if (!h) return tipHide(); tipShow(e, opts.tip(rows[+h.dataset.i])); };
+  svg.onmouseleave = tipHide;
+}
+function niceStep(x) { const p = 10 ** Math.floor(Math.log10(x)); return [1, 2, 2.5, 5, 10].map(k => k * p).find(s => s >= x); }
+
+function c1() {
+  $('leg1').innerHTML = SER.map(s => `<span><i style="background:var(${s[1]})"></i>${esc(name(s))}</span>`).join('');
+  bars($('c1'), C, SER, (c, k) => adj(val(c, k), c), {
+    h: 360, fmtAxis: v => fmt(v), valueLabel: v => fmt(v),
+    tip: c => {
+      const row = s => { const v = adj(val(c, s[0]), c); return `<li${v ? '' : ' class="z"'}><i style="background:var(${s[1]})"></i><span>${esc(name(s))}</span><span>${v ? fmt(v) : '–'}</span></li>`; };
+      const top = [...c.top.slice(0, 3).map(t => ({n: tc(t.name), a: t.amt, src: 'FEC'})),
+                   ...(S.irs && !S.cong ? c.irs527_top.slice(0, 3).filter(t => t.amt > 1e6).map(t => ({n: short(t.name), a: t.amt, src: '527'})) : [])].sort((x, y) => y.a - x.a);
+      return `<h4>${c.cycle}${c.cycle === 2026 ? ' (preliminary)' : ''}</h4><ul>${SER.map(row).join('')}<li class="tot"><i></i><span>Total</span><span>${fmt(total(c, S.cong, S.real))}</span></li></ul>
+        <h5>Largest spenders</h5><ul>${top.map(t => `<li class="plain"><span>• ${esc(t.n)}${t.src === '527' ? ' (527)' : ''}</span><span>${fmt(adj(t.a, c))}</span></li>`).join('')}</ul>`; }});
+}
+function c2() {
+  bars($('c2'), C, [['r', '--s1']], c => total(c, true, true) / adj(c.cand_spend, c, true), {
+    h: 280, fmtAxis: v => '$' + v.toFixed(2), valueLabel: v => '$' + v.toFixed(2),
+    tip: c => `<b>${c.cycle}</b><br>Outside, Congress: ${fmt(adj(total(c, true, false), c, true))}<br>Candidates spent: ${fmt(adj(c.cand_spend, c, true))}<br>${'$' + (total(c, true, true) / adj(c.cand_spend, c, true)).toFixed(2)} outside per $1 of candidate spending`});
+}
+function c3() {
+  bars($('c3'), C, [['n', '--s2']], c => c.outspent, {
+    h: 280, fmtAxis: v => String(Math.round(v)), valueLabel: v => String(v),
+    tip: c => `<b>${c.cycle}</b><br>${c.outspent} of ${c.races} races`});
+}
+function c4() {
+  const per = (a, b) => { const o = {}; for (const s of SER) o[s[0]] = 0;
+    for (const c of C) if (c.cycle >= a && c.cycle <= b) for (const s of SER) o[s[0]] += adj(val(c, s[0], false), c, true);
+    const t = Object.values(o).reduce((x, y) => x + y, 0); return {o, t}; };
+  const rows = [['2000–2008', per(2000, 2008)], ['2012–2024', per(2012, 2024)]];
+  $('c4').innerHTML = `<div class="legend">${SER.map(s => `<span><i style="background:var(${s[1]})"></i>${esc(name(s))}</span>`).join('')}</div>` + rows.map(([l, {o, t}]) => `
+    <div class="crow"><span><b>${l}</b><br><span class="sub">${fmt(t)} total</span></span>
+    <div class="cbar">${SER.filter(s => o[s[0]] > 0).map(s => { const p = 100 * o[s[0]] / t; return `<i style="flex:${p};background:var(${s[1]})" title="${esc(name(s))}: ${p.toFixed(0)}% (${fmt(o[s[0]])})"><span>${p >= 7 ? p.toFixed(0) + '%' : ''}</span></i>`; }).join('')}</div></div>`).join('');
+}
+function figs() {
+  const by = y => C.find(c => c.cycle === y);
+  const t = y => total(by(y), false, true);
+  const sp = (a, b) => [a, b].map(y => adj(by(y).ie['Super PACs'] + by(y).ie['Nonprofits & other groups'], by(y), true));
+  $('h1').textContent = S.irs ? `Outside spending in federal elections grew about ${Math.round(t(2024) / t(2008))}-fold after Citizens United` : `Outside spending reported to the FEC grew about ${Math.round(t(2024) / t(2008))}-fold after Citizens United`;
+  $('figs').innerHTML = [
+    ['', fmt(t(2008)) + ' → ' + fmt(t(2024)), `outside spending, 2008 vs 2024 presidential cycles (2024 dollars${S.irs ? ', FEC + IRS 527s' : ', FEC only'})`],
+    ['', fmt(t(2006)) + ' → ' + fmt(t(2022)), 'outside spending, 2006 vs 2022 midterms'],
+    ...[[by(2024), by(2008)].map(c => Math.round(100 * (c.ie['Super PACs'] + c.ie['Nonprofits & other groups']) / total(c, false, false)))].map(([a, b]) => ['', b + '% → ' + a + '%', 'share of outside spending from super PACs and nonprofits, 2008 vs 2024']),
+  ].map(([k, v, l]) => `<div class="fig ${k}"><b>${v}</b><span>${l}</span></div>`).join('');
+}
+function table() {
+  $('tbl').innerHTML = `<table><thead><tr><th>Cycle</th>${SER.map(s => `<th>${esc(name(s))}</th>`).join('')}<th>Total</th><th>527s, mixed federal/state (not in total)</th><th>Congress only</th><th>Candidates spent (Congress)</th><th>Races outspent</th><th>Active super PACs</th></tr></thead><tbody>` +
+    C.map(c => `<tr><td>${c.cycle}${c.cycle === 2026 ? '*' : ''}</td>${SER.map(s => `<td>${fmt(adj(val(c, s[0], false), c, true))}</td>`).join('')}<td>${fmt(total(c, false, true))}</td><td>${fmt(adj(c.irs527_mixed, c, true))}</td><td>${fmt(total(c, true, true))}</td><td>${fmt(adj(c.cand_spend, c, true))}</td><td>${c.outspent}</td><td>${c.cycle >= 2010 ? c.superpac_n : '–'}</td></tr>`).join('') +
+    `</tbody></table><p class="sub">2024 dollars. *Preliminary. Issue ads are counted in both totals. 527s are counted in the all-races total only, and only when switched on.</p>`;
+}
+function draw() { c1(); c3(); }
+function press() { $('rAll').setAttribute('aria-pressed', !S.cong); $('rCong').setAttribute('aria-pressed', S.cong); $('dReal').setAttribute('aria-pressed', S.real); $('dNom').setAttribute('aria-pressed', !S.real); $('iOn').setAttribute('aria-pressed', S.irs); $('iOff').setAttribute('aria-pressed', !S.irs); figs(); c1(); c4(); table(); }
+$('rAll').onclick = () => { S.cong = false; press(); };
+$('rCong').onclick = () => { S.cong = true; press(); };
+$('dReal').onclick = () => { S.real = true; press(); };
+$('dNom').onclick = () => { S.real = false; press(); };
+$('iOn').onclick = () => { S.irs = true; press(); };
+$('iOff').onclick = () => { S.irs = false; press(); };
+figs(); c4(); table(); draw();
+const ro = new ResizeObserver(() => draw()); ro.observe(document.querySelector('.wrap'));
+}
+</script>
+</body>
+</html>
