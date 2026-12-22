@@ -8,11 +8,11 @@ Outputs web/data.json with, per two-year cycle:
   outspent                House/Senate races where outside spending exceeded what the candidates spent
   superpac                super PAC count and receipts (webk, committee type O/U/V/W)
 """
-import json, sys
+import json, os, sys
 from collections import defaultdict
 import pandas as pd
 
-ROOT = '/home/user/cu-money'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CYCLES = list(range(2000, 2027, 2))
 P2 = ['CMTE_ID', 'AMNDT', 'RPT', 'PGI', 'IMG', 'TP', 'ENTITY', 'NAME', 'CITY', 'STATE', 'ZIP', 'EMP', 'OCC', 'DT', 'AMT', 'OTHER_ID', 'CAND_ID',
       'TRAN_ID', 'FILE', 'MEMO_CD', 'MEMO_TXT', 'SUB_ID']

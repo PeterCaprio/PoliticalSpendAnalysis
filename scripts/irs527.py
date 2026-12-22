@@ -6,11 +6,14 @@ full data file (forms.irs.gov). Writes raw/irs527_by_org.csv: ein, org, cycle, s
 - Payments to another organization that itself files Form 8872 are dropped (money moving between 527s, e.g. a joint
   fundraising vehicle paying the groups it raised for), so it is counted once, where it is finally spent.
 """
-import csv, re, sys
+import csv, glob, os, re, sys
 from collections import defaultdict
 
-F = '/home/user/cu-money/raw/irs/var/IRS/data/scripts/pofd/download/FullDataFile.txt'
-OUT = '/home/user/cu-money/raw/irs527_by_org.csv'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# fetch.sh unzips the IRS archive into raw/irs/; the text file sits a few folders down inside it
+_found = glob.glob(f'{ROOT}/raw/irs/**/FullDataFile.txt', recursive=True)
+F = sys.argv[1] if len(sys.argv) > 1 else (_found[0] if _found else f'{ROOT}/raw/irs/FullDataFile.txt')
+OUT = f'{ROOT}/raw/irs527_by_org.csv'
 
 
 def norm(s):
